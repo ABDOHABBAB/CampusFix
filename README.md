@@ -5,15 +5,22 @@ Report. Assign. Resolve.
 
 CampusFix gives campus maintenance teams and reporters a shared record from the first report to a confirmed repair. The application runs as a **C++20 server** with SQLite. Its browser interface uses HTML, CSS, and JavaScript and retains the original CampusFix visual design.
 
-## Run on Windows
+## Install and run the current version on Windows x64
 
-From the CampusFix folder in PowerShell, run the existing build:
+The C++20 application on `main` is the version to install and use. The repository includes the source and build script. The original Flask prototype is available for reference.
+
+After cloning, open PowerShell in the folder containing `build-cpp.ps1` and run:
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File .\build-cpp.ps1 -Fetch
 .\build\campusfix.exe --demo
 ```
 
-Open [CampusFix](http://127.0.0.1:5000). Add `--port 5055` if port 5000 is in use.
+The first build downloads a project-local Zig compiler if needed, along with pinned C++ dependencies. The script builds for baseline x86-64 so the executable does not depend on CPU features specific to the build machine. For later builds with cached dependencies, omit `-Fetch`. Python and Node.js are unnecessary to run the app.
+
+Open [CampusFix](http://127.0.0.1:5000). If port 5000 is in use, launch with `--demo --port 5055` and open [port 5055](http://127.0.0.1:5055).
+
+### Demo accounts
 
 | Demo role | Email | Password |
 |---|---|---|
@@ -22,15 +29,6 @@ Open [CampusFix](http://127.0.0.1:5000). Add `--port 5055` if port 5000 is in us
 | Technician | technician@campusfix.demo | Tech123! |
 | Alternative technician | lina@campusfix.demo | Tech123! |
 | Secondary reporter | omar@campusfix.demo | Student123! |
-
-### Build on another computer
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build-cpp.ps1 -Fetch
-.\build\campusfix.exe --demo
-```
-
-The script downloads a project-local Windows x64 Zig compiler and pinned cpp-httplib, nlohmann/json, SQLite, and stb headers. Run without `-Fetch` after the cache is populated, or pass `-Zig` with the path to an installed compiler. The executable uses the checked-in SQL and frontend files, so launch it from the project folder. Python and Node.js are unnecessary to run the application. Node.js is used for optional verification scripts.
 
 ### Demo and empty databases
 

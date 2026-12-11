@@ -39,9 +39,10 @@ foreach ($file in @('httplib.h','json.hpp','stb_image.h','stb_image_write.h','sq
 New-Item -ItemType Directory -Path build,'.course/zig-cache' -Force | Out-Null
 $env:ZIG_GLOBAL_CACHE_DIR = (Resolve-Path '.course/zig-cache').Path
 $env:ZIG_LOCAL_CACHE_DIR = $env:ZIG_GLOBAL_CACHE_DIR
-& $Zig cc -O2 -DSQLITE_OMIT_LOAD_EXTENSION -c "$sqlite/sqlite3.c" -o build/sqlite3.obj
+# Avoid generating instructions specific to the build machine's CPU.
+& $Zig cc -mcpu=baseline -O2 -DSQLITE_OMIT_LOAD_EXTENSION -c "$sqlite/sqlite3.c" -o build/sqlite3.obj
 if ($LASTEXITCODE) { throw 'SQLite compilation failed.' }
-& $Zig c++ -std=c++20 -O1 "-I$dependencies" "-I$sqlite" cpp/server.cpp build/sqlite3.obj -lws2_32 -lbcrypt -lcrypt32 -o build/campusfix.exe
+& $Zig c++ -mcpu=baseline -std=c++20 -O1 "-I$dependencies" "-I$sqlite" cpp/server.cpp build/sqlite3.obj -lws2_32 -lbcrypt -lcrypt32 -o build/campusfix.exe
 if ($LASTEXITCODE) { throw 'CampusFix compilation failed.' }
 if ($Demo) {
     & build/campusfix.exe --demo
