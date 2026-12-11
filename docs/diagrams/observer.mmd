@@ -1,0 +1,22 @@
+classDiagram
+class Subject {
+  <<interface>>
+  +register_observer(observer)
+  +remove_observer(observer)
+  +notify_observers(db, event)
+}
+class Observer {
+  <<interface>>
+  +update(db, event)
+}
+Subject <|-- MaintenanceEventPublisher
+MaintenanceEventPublisher o-- Observer : registered observers
+MaintenanceEventPublisher ..> MaintenanceEvent
+Observer <|-- ActivityHistoryObserver
+Observer <|-- ReporterNotificationObserver
+Observer <|-- TechnicianNotificationObserver
+Observer <|-- AdministratorNotificationObserver
+ActivityHistoryObserver ..> Database : writes audit history
+ReporterNotificationObserver ..> Database : writes reporter updates
+TechnicianNotificationObserver ..> Database : writes technician updates
+AdministratorNotificationObserver ..> Database : writes triage alerts

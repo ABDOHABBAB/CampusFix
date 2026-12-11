@@ -1,0 +1,18 @@
+classDiagram
+class PrioritizationStrategy {
+  <<interface>>
+  +score(incident)
+}
+class AssignmentStrategy {
+  <<interface>>
+  +score(candidate)
+}
+RequestPrioritizer o-- PrioritizationStrategy : selected policy
+TechnicianAssignmentContext o-- AssignmentStrategy : selected policy
+PrioritizationStrategy <|-- SafetyFirstStrategy
+PrioritizationStrategy <|-- TeachingImpactStrategy
+PrioritizationStrategy <|-- WaitingTimeStrategy
+AssignmentStrategy <|-- LeastWorkloadStrategy
+AssignmentStrategy <|-- LongestAvailableStrategy
+AssignmentStrategy <|-- BalancedAssignmentStrategy
+TechnicianAssignmentContext ..> Database : queries eligible technicians

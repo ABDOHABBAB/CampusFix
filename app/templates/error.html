@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<section class="panel"><h1>{{code}}</h1><p>{{message}}</p><a class="button" href="{{url_for('web.dashboard' if current_user.is_authenticated else 'web.landing')}}">Return to CampusFix</a></section>{% endblock %}

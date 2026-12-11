@@ -1,0 +1,20 @@
+sequenceDiagram
+participant Service as MaintenanceService
+participant Publisher as MaintenanceEventPublisher
+participant Audit as ActivityHistoryObserver
+participant Reporter as ReporterNotificationObserver
+participant Tech as TechnicianNotificationObserver
+participant Admin as AdministratorNotificationObserver
+participant DB as Database
+Service->>Publisher: notify_observers(db, event)
+Publisher->>Audit: update(db, event)
+Audit->>DB: Insert activity and assignment history
+Publisher->>Reporter: update(db, event)
+Reporter->>DB: Stage reporter notifications
+Publisher->>Tech: update(db, event)
+Tech->>DB: Stage current and former technician notifications
+Publisher->>Admin: update(db, event)
+opt submission or reopening
+Admin->>DB: Stage triage notifications
+end
+Note over DB: Route commits incident and reactions together

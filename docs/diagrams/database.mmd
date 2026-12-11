@@ -1,0 +1,33 @@
+erDiagram
+USER ||--o| TECHNICIAN_PROFILE : has
+TECHNICIAN_PROFILE ||--o{ SPECIALIZATION : lists
+BUILDING ||--o{ ROOM : contains
+ROOM ||--o{ INCIDENT : locates
+USER ||--o{ INCIDENT : submits
+USER o|--o{ INCIDENT : assigned
+INCIDENT o|--o{ INCIDENT : consolidates
+INCIDENT ||--|| REQUEST_DETAILS : validates
+INCIDENT ||--o{ ATTACHMENT : contains
+INCIDENT ||--o{ ACTIVITY : records
+USER ||--o{ ACTIVITY : acts
+ACTIVITY ||--o{ NOTIFICATION : generates
+USER ||--o{ NOTIFICATION : receives
+USER ||--o{ NATIVE_SESSION : authenticates
+ACTIVITY ||--o| ASSIGNMENT_HISTORY : details
+INCIDENT ||--o{ COMMAND_RECORD : logs
+INCIDENT ||--o| FEEDBACK : receives
+SETTING {
+  string key PK
+  string value
+}
+INCIDENT {
+  int id PK
+  string tracking UK
+  int room_id FK
+  int reporter_id FK
+  int technician_id FK
+  int primary_id FK
+  string status
+  string priority
+  int version
+}

@@ -1,0 +1,19 @@
+sequenceDiagram
+actor Administrator
+participant Detail as Application detail endpoint
+participant Context as TechnicianAssignmentContext
+participant Policy as AssignmentStrategy
+participant Manage as Application manage endpoint
+participant Manager as CommandManager
+participant Service as MaintenanceService
+Administrator->>Detail: Open request
+Detail->>Context: recommend(db, incident)
+Context->>Context: Load eligible candidates
+Context->>Policy: score(candidate)
+Context-->>Detail: Ranked candidates and reasons
+Administrator->>Manage: Select technician
+Manage->>Manager: execute(AssignTechnicianCommand)
+Manager->>Service: assign and validate eligibility
+Service-->>Manager: Incident updated
+Manager-->>Manage: Insert command record
+Manage->>Manage: Commit transaction

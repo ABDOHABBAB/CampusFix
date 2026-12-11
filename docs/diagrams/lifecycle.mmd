@@ -1,0 +1,24 @@
+stateDiagram-v2
+[*] --> Submitted
+Submitted --> UnderReview : Review
+Submitted --> Rejected : Reason required
+Submitted --> Duplicate : Confirm link and reason
+UnderReview --> Assigned : Validate eligibility
+UnderReview --> Rejected
+UnderReview --> Duplicate
+UnderReview --> Submitted : Undo review
+Assigned --> Assigned : Accept, reassign before acceptance
+Assigned --> UnderReview : Undo assignment
+Assigned --> Reopened : Undo assignment from reopened
+Assigned --> InProgress : Start after acceptance
+InProgress --> Resolved : Supply repair notes
+Resolved --> Closed : Reporter confirms
+Resolved --> Reopened : Reporter gives reason
+Reopened --> UnderReview
+UnderReview --> Reopened : Undo review of reopened case
+Reopened --> Assigned
+Reopened --> Rejected
+Reopened --> Duplicate
+Closed --> [*]
+Rejected --> [*]
+Duplicate --> [*]

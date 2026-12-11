@@ -1,0 +1,28 @@
+classDiagram
+class MaintenanceRequestCreator {
+  <<abstract>>
+  +create(form) Json
+  +factory_method() MaintenanceRequest
+}
+class MaintenanceRequest {
+  <<abstract>>
+  +validate(data)
+  +factors(details, item)
+}
+MaintenanceRequestCreator ..> MaintenanceRequest : creates
+MaintenanceService ..> MaintenanceRequestCreator : selects
+MaintenanceRequestCreator <|-- ElectricalRequestCreator
+MaintenanceRequest <|-- ElectricalRequest
+ElectricalRequestCreator ..> ElectricalRequest : instantiates
+MaintenanceRequestCreator <|-- ITRequestCreator
+MaintenanceRequest <|-- ITRequest
+ITRequestCreator ..> ITRequest : instantiates
+MaintenanceRequestCreator <|-- HVACRequestCreator
+MaintenanceRequest <|-- HVACRequest
+HVACRequestCreator ..> HVACRequest : instantiates
+MaintenanceRequestCreator <|-- PlumbingRequestCreator
+MaintenanceRequest <|-- PlumbingRequest
+PlumbingRequestCreator ..> PlumbingRequest : instantiates
+MaintenanceRequestCreator <|-- FacilitiesRequestCreator
+MaintenanceRequest <|-- FacilitiesRequest
+FacilitiesRequestCreator ..> FacilitiesRequest : instantiates

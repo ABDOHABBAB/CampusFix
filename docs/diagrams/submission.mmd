@@ -1,0 +1,17 @@
+sequenceDiagram
+actor Reporter
+participant Route as Application HTTP handler
+participant Service as MaintenanceService
+participant Creator as MaintenanceRequestCreator
+participant Product as MaintenanceRequest
+participant DB as Database and SQLite
+Reporter->>Route: POST report
+Route->>Service: submit(actor, form, upload)
+Service->>Creator: create(form)
+Creator->>Creator: factory_method() dispatches to subclass
+Creator->>Product: validate(form)
+Creator->>Product: factors(details, item)
+Creator-->>Service: Normalized category and request values
+Service->>DB: add incident and publish event
+Route->>DB: commit
+Route-->>Reporter: Return tracking page ID

@@ -1,0 +1,114 @@
+classDiagram
+class Application {
+  +serve(port) bool
+  +seed()
+}
+class Database {
+  +query(sql, arguments) Json
+  +write(sql, arguments) int
+}
+class Transaction {
+  +commit()
+}
+class MaintenanceService {
+  +submit(user, form) int
+  +assign(user, item, technician, reassign)
+  +update(user, item, form)
+}
+Application *-- Database
+Application *-- MaintenanceService
+Application *-- MaintenanceEventPublisher
+Application ..> CommandManager : handles admin writes
+Application ..> RequestPrioritizer : queue ranking
+Application ..> TechnicianAssignmentContext : assignment ranking
+Application ..> Transaction : wraps writes
+Transaction --> Database
+MaintenanceService --> Database
+MaintenanceService --> Subject : publishes
+MaintenanceService ..> RequestPrioritizer : suggests initial priority
+
+class MaintenanceRequestCreator {
+  <<abstract>>
+  +create(form) Json
+  +factory_method() MaintenanceRequest
+}
+class MaintenanceRequest {
+  <<abstract>>
+  +validate(data)
+  +factors(details, item)
+}
+MaintenanceRequestCreator ..> MaintenanceRequest : creates
+MaintenanceService ..> MaintenanceRequestCreator : selects
+MaintenanceRequestCreator <|-- ElectricalRequestCreator
+MaintenanceRequest <|-- ElectricalRequest
+ElectricalRequestCreator ..> ElectricalRequest : instantiates
+MaintenanceRequestCreator <|-- ITRequestCreator
+MaintenanceRequest <|-- ITRequest
+ITRequestCreator ..> ITRequest : instantiates
+MaintenanceRequestCreator <|-- HVACRequestCreator
+MaintenanceRequest <|-- HVACRequest
+HVACRequestCreator ..> HVACRequest : instantiates
+MaintenanceRequestCreator <|-- PlumbingRequestCreator
+MaintenanceRequest <|-- PlumbingRequest
+PlumbingRequestCreator ..> PlumbingRequest : instantiates
+MaintenanceRequestCreator <|-- FacilitiesRequestCreator
+MaintenanceRequest <|-- FacilitiesRequest
+FacilitiesRequestCreator ..> FacilitiesRequest : instantiates
+
+class PrioritizationStrategy {
+  <<interface>>
+  +score(incident)
+}
+class AssignmentStrategy {
+  <<interface>>
+  +score(candidate)
+}
+RequestPrioritizer o-- PrioritizationStrategy : selected policy
+TechnicianAssignmentContext o-- AssignmentStrategy : selected policy
+PrioritizationStrategy <|-- SafetyFirstStrategy
+PrioritizationStrategy <|-- TeachingImpactStrategy
+PrioritizationStrategy <|-- WaitingTimeStrategy
+AssignmentStrategy <|-- LeastWorkloadStrategy
+AssignmentStrategy <|-- LongestAvailableStrategy
+AssignmentStrategy <|-- BalancedAssignmentStrategy
+TechnicianAssignmentContext ..> Database : queries eligible technicians
+
+class Subject {
+  <<interface>>
+  +register_observer(observer)
+  +remove_observer(observer)
+  +notify_observers(db, event)
+}
+class Observer {
+  <<interface>>
+  +update(db, event)
+}
+Subject <|-- MaintenanceEventPublisher
+MaintenanceEventPublisher o-- Observer : registered observers
+MaintenanceEventPublisher ..> MaintenanceEvent
+Observer <|-- ActivityHistoryObserver
+Observer <|-- ReporterNotificationObserver
+Observer <|-- TechnicianNotificationObserver
+Observer <|-- AdministratorNotificationObserver
+ActivityHistoryObserver ..> Database : writes audit history
+ReporterNotificationObserver ..> Database : writes reporter updates
+TechnicianNotificationObserver ..> Database : writes technician updates
+AdministratorNotificationObserver ..> Database : writes triage alerts
+
+class Command {
+  <<abstract>>
+  +execute()
+  +undo(before)
+}
+class CommandManager {
+  +execute(user, item, command)
+  +undo(user, item, id)
+}
+Command <|-- AssignTechnicianCommand
+Command <|-- ReassignTechnicianCommand
+Command <|-- ChangePriorityCommand
+Command <|-- UpdateRequestStatusCommand
+Command --> MaintenanceService : receiver
+CommandManager ..> Command : invokes
+CommandManager --> MaintenanceService : accesses the receiver
+CommandManager ..> Database : persists command records

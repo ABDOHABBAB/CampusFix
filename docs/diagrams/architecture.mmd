@@ -1,0 +1,14 @@
+flowchart LR
+Browser[Browser, HTML, CSS and JavaScript] --> Routes[C++ HTTP API, sessions and CSRF]
+Routes --> Receiver[MaintenanceService]
+Routes --> Invoker[CommandManager]
+Routes --> Policies[Priority and assignment contexts]
+Invoker --> Receiver
+Receiver --> Creator[MaintenanceRequestCreator]
+Receiver --> Subject[MaintenanceEventPublisher]
+Subject --> Listeners[History and notification observers]
+Listeners --> ORM[Database and Transaction]
+Receiver --> ORM
+Invoker --> ORM
+Policies --> ORM
+ORM --> Database[(SQLite)]

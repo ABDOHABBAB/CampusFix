@@ -1,0 +1,13 @@
+flowchart LR
+Reporter[Reporter] --> Submit((Report issue))
+Reporter --> Follow((Track, clarify and confirm))
+Reporter --> Reopen((Request reopening))
+Admin[Administrator] --> Review((Review and prioritize))
+Admin --> Assign((Recommend and assign))
+Admin --> Duplicate((Consolidate duplicates))
+Admin --> Undo((Undo eligible operations))
+Admin --> Analytics((View analytics and maintain directories))
+Technician[Technician] --> Repair((Accept, update and resolve))
+Technician --> Availability((Set availability))
+Reporter --> Inbox((Read notifications))
+Technician --> Inbox

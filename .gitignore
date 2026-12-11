@@ -1,0 +1,8 @@
+.venv/
+.course/
+build/
+instance/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc

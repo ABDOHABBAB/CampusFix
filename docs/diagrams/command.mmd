@@ -1,0 +1,18 @@
+classDiagram
+class Command {
+  <<abstract>>
+  +execute()
+  +undo(before)
+}
+class CommandManager {
+  +execute(user, item, command)
+  +undo(user, item, id)
+}
+Command <|-- AssignTechnicianCommand
+Command <|-- ReassignTechnicianCommand
+Command <|-- ChangePriorityCommand
+Command <|-- UpdateRequestStatusCommand
+Command --> MaintenanceService : receiver
+CommandManager ..> Command : invokes
+CommandManager --> MaintenanceService : accesses the receiver
+CommandManager ..> Database : persists command records

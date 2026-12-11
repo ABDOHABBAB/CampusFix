@@ -1,0 +1,24 @@
+sequenceDiagram
+actor Administrator
+participant Route as Application manage endpoint
+participant Manager as CommandManager
+participant Command
+participant Receiver as MaintenanceService
+participant DB as Database
+Administrator->>Route: Submit administrative operation
+Route->>Manager: execute(user, item, command)
+Manager->>Command: execute()
+Command->>Receiver: Validate and mutate
+Manager->>DB: Stage previous state and version
+Route->>DB: commit
+Administrator->>Route: Confirm undo
+Route->>Manager: undo(user, item, command ID)
+alt authorized, reversible and version unchanged
+Manager->>Command: undo(before)
+Command->>Receiver: Verify restored technician and publish compensation
+Manager->>DB: Set undo actor and timestamp
+Route->>DB: commit
+else conflicting or unavailable
+Manager-->>Route: Reject undo
+Route->>DB: rollback
+end
