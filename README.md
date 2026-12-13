@@ -7,7 +7,7 @@ CampusFix gives campus maintenance teams and reporters a shared record from the 
 
 ## Install and run the current version on Windows x64
 
-The C++20 application on `main` is the version to install and use. The repository includes the source and build script. The original Flask prototype is available for reference.
+The C++20 application on `main` is the version to install and use. The repository includes the source and build script. The retired prototype is preserved in Git history; this branch contains only the native application backend.
 
 After cloning, open PowerShell in the folder containing `build-cpp.ps1` and run:
 
@@ -34,7 +34,7 @@ Open [CampusFix](http://127.0.0.1:5000). If port 5000 is in use, launch with `--
 
 The native demo database is `instance/campusfix-cpp-demo.sqlite3`. With the demo server stopped, run `.\build\campusfix.exe --reset-demo` to restore it. This clears demonstration changes. The normal database uses `instance/campusfix-cpp.sqlite3`. Run `.\build\campusfix.exe --create-admin` and follow the prompts to bootstrap an empty workspace, then start the server without `--demo`. Create campus locations and technician accounts through the administrator UI. Reporter accounts use public registration.
 
-The original Flask prototype remains in the workspace for reference. Its local databases and password hashes are separate from the C++ application. The native server validates and re-encodes JPEG and PNG uploads.
+The native server validates and re-encodes JPEG and PNG uploads.
 
 ## Design and workflow
 
@@ -44,6 +44,8 @@ The original Flask prototype remains in the workspace for reference. Its local d
 - [HTTP server](cpp/server.cpp), [SQLite schema](cpp/schema.sql), and [HTML shell](cpp/index.html) connect the native application to the [browser interface](cpp/web.js) and shared [CampusFix stylesheet](app/static/campus.css).
 
 ## Verify and present
+
+The optional `scripts/export-report.py` is documentation tooling only; it is not part of the backend or required to build, run, or verify the application. Node.js is needed only for the optional verification scripts.
 
 Use a clean demo database with the server running. Both verification scripts change demonstration records.
 
